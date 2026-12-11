@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留白研究所 · 关于排版、配色与间距的笔记</title>
+<style>
+:root{
+--bg:#0b0d10;
+--panel:rgba(255,255,255,.045);
+--panel2:rgba(255,255,255,.015);
+--line:rgba(255,255,255,.09);
+--ink:#e8edf3;
+--muted:#8b97a6;
+--mint:#5ce1b9;
+--blue:#7aa2ff;
+--r:20px;
+--ease:cubic-bezier(.22,.7,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:radial-gradient(1100px 620px at 82% -12%,#182b31 0%,transparent 62%),
+radial-gradient(900px 500px at -10% 20%,#161c33 0%,transparent 60%),var(--bg);
+color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+header.nav{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);
+background:rgba(11,13,16,.65);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--blue));
+box-shadow:0 0 14px rgba(92,225,185,.6)}
+.nav nav{display:flex;gap:26px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none;transition:color .25s var(--ease)}
+.nav a:hover{color:var(--mint)}
+.hero{padding:96px 0 70px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mint);
+border:1px solid rgba(92,225,185,.3);background:rgba(92,225,185,.07);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(34px,6.4vw,68px);line-height:1.16;letter-spacing:-1px;margin:26px 0 20px;
+background:linear-gradient(102deg,#ffffff 18%,#9ff0d8 58%,#96b8ff 92%);
+-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.hero p{max-width:600px;color:var(--muted);font-size:clamp(15px,2.4vw,17px)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;
+text-decoration:none;font-size:15px;font-weight:600;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn.primary{background:linear-gradient(135deg,var(--mint),var(--blue));color:#07120f;
+box-shadow:0 10px 30px -12px rgba(92,225,185,.8)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(122,162,255,.9)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:rgba(92,225,185,.45)}
+section{padding:18px 0}
+.head{display:flex;align-items:baseline;gap:14px;margin:34px 0 24px;flex-wrap:wrap}
+.head h2{font-size:clamp(21px,3.4vw,27px);letter-spacing:-.4px}
+.head span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+border-radius:var(--r);padding:26px 24px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
+position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at 20% 0%,rgba(92,225,185,.16),transparent 70%);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(92,225,185,.35);box-shadow:0 22px 44px -26px rgba(0,0,0,.9)}
+.card:hover::after{opacity:1}
+.card i{font-style:normal;font-size:26px;display:block;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);line-height:1.75}
+.sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sw{border-radius:16px;border:1px solid var(--line);overflow:hidden;cursor:pointer;
+transition:transform .28s var(--ease),border-color .28s;background:var(--panel2)}
+.sw:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+.chip{height:76px}
+.sw b{display:block;font-size:13px;padding:11px 14px 2px;font-weight:600}
+.sw small{display:block;padding:0 14px 13px;color:var(--muted);font-size:12px;letter-spacing:.6px}
+.type{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+border-radius:var(--r);padding:12px 26px}
+.row{display:flex;align-items:baseline;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row em{font-style:normal;color:var(--muted);font-size:12px;width:78px;letter-spacing:1px;flex:none}
+.row p{flex:1;min-width:200px}
+.t1{font-size:34px;font-weight:800;letter-spacing:-.6px}
+.t2{font-size:22px;font-weight:700}
+.t3{font-size:16px}
+.t4{font-size:13px;color:var(--muted)}
+.rules{list-style:none;display:grid;gap:14px}
+.rules li{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(180deg,var(--panel),var(--panel2));
+border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;transition:border-color .3s,transform .3s var(--ease)}
+.rules li:hover{border-color:rgba(122,162,255,.4);transform:translateX(4px)}
+.rules b{font-size:13px;color:var(--mint);letter-spacing:1px;padding-top:4px;flex:none}
+.rules p{font-size:15px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,24px);opacity:0;pointer-events:none;
+background:rgba(20,26,32,.95);border:1px solid rgba(92,225,185,.45);color:var(--ink);
+padding:11px 22px;border-radius:999px;font-size:14px;transition:.32s var(--ease);z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){
+.hero{padding:70px 0 46px}
+.nav nav{gap:16px;font-size:13px}
+.row em{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap">
+<div class="logo"><span class="dot"></span>留白研究所</div>
+<nav>
+<a href="#palette">配色</a>
+<a href="#type">字号</a>
+<a href="#rules">规则</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap">
+<span class="tag">✦ 一份写给自己的设计笔记</span>
+<h1>把页面做得安静，<br>内容才敢说话。</h1>
+<p>这里记录我在做网页时反复验证过的几件小事：怎么压暗底色、怎么只用两个字号层级、怎么让留白变成呼吸。没有玄学，全是能立刻上手的手艺。</p>
+<div class="acts">
+<a class="btn primary" href="#palette">看看配色 ▸</a>
+<a class="btn ghost" href="#rules">三条规则</a>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="grid">
+<div class="card"><i>🎨</i><h3>配色</h3><p>先把底色压到接近黑，再挑一个颜色让它说话。两种色相就够了，第三种通常是干扰。</p></div>
+<div class="card"><i>🔤</i><h3>字体</h3><p>中文字重别贪心，标题 700、正文 400 就能撑住层级。字距拉开一点点，气就顺了。</p></div>
+<div class="card"><i>📐</i><h3>间距</h3><p>留白不是空。段落之间 1.5 倍行距，卡片之间 18 像素，节奏就这样出来了。</p></div>
+<div class="card"><i>✨</i><h3>动效</h3><p>过渡 200 到 300 毫秒最舒服，再慢就变成炫技。每一次 hover 都要有反馈。</p></div>
+</div>
+</div>
+</section>
+<section id="palette">
+<div class="wrap">
+<div class="head"><h2>五个颜色，够用了</h2><span>点一下复制色值</span></div>
+<div class="sws">
+<div class="sw" data-v="#0B0D10"><div class="chip" style="background:#0B0D10"></div><b>墨底</b><small>#0B0D10</small></div>
+<div class="sw" data-v="#E8EDF3"><div class="chip" style="background:#E8EDF3"></div><b>暖白</b><small>#E8EDF3</small></div>
+<div class="sw" data-v="#8B97A6"><div class="chip" style="background:#8B97A6"></div><b>静灰</b><small>#8B97A6</small></div>
+<div class="sw" data-v="#5CE1B9"><div class="chip" style="background:#5CE1B9"></div><b>薄荷</b><small>#5CE1B9</small></div>
+<div class="sw" data-v="#7AA2FF"><div class="chip" style="background:#7AA2FF"></div><b>雾蓝</b><small>#7AA2FF</small></div>
+</div>
+</div>
+</section>
+<section id="type">
+<div class="wrap">
+<div class="head"><h2>字号层级</h2><span>一眼看清谁是主角</span></div>
+<div class="type">
+<div class="row"><em>DISPLAY</em><p class="t1">安静一点，信息才进来</p></div>
+<div class="row"><em>TITLE</em><p class="t2">一屏只讲清楚一件事</p></div>
+<div class="row"><em>BODY</em><p class="t3">正文行高 1.7，段落宽度别超过四十个汉字，眼睛才不用来回寻找。</p></div>
+<div class="row"><em>CAPTION</em><p class="t4">注释用小一号的灰，退到背景里，需要时它自然会被看见</p></div>
+</div>
+</div>
+</section>
+<section id="rules">
+<div class="wrap">
+<div class="head"><h2>三条随手可用的规则</h2><span>遇到犹豫时就回来看</span></div>
+<ul class="rules">
+<li><b>01</b><p>一屏只讲一件事。第二件事挪到下面去，滚动比拥挤更体面。</p></li>
+<li><b>02</b><p>层级靠字号和明度拉开，不要靠加粗、加色、加边框一起堆。</p></li>
+<li><b>03</b><p>任何交互都要有反馈，哪怕只是 0.2 秒的颜色变化，让人知道自己点到了。</p></li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<span>留白研究所 · 用手写 HTML 与 CSS 搭成</span>
+<span>慢一点，反而更清楚</span>
+</div>
+</footer>
+<div id="toast"></div>
+<script>
+var toast=document.getElementById('toast'),timer;
+document.querySelectorAll('.sw').forEach(function(el){
+el.addEventListener('click',function(){
+var v=el.dataset.v;
+if(navigator.clipboard){navigator.clipboard.writeText(v);}
+toast.textContent='已复制 '+v;
+toast.classList.add('on');
+clearTimeout(timer);
+timer=setTimeout(function(){toast.classList.remove('on');},1400);
+});
+});
+</script>
+</body>
+</html>
